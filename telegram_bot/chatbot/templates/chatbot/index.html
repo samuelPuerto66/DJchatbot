@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot Samuel - Telegram</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+        }
+        h1 {
+            color: #333;
+            margin: 0 0 20px 0;
+        }
+        .emoji {
+            font-size: 60px;
+            margin-bottom: 20px;
+        }
+        .status {
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            font-weight: bold;
+        }
+        .status.success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+        .status.warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+        .instructions {
+            background: #f8f9fa;
+            border-left: 4px solid #667eea;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+            border-radius: 5px;
+        }
+        .instructions h3 {
+            margin-top: 0;
+            color: #667eea;
+        }
+        .instructions ol {
+            margin: 10px 0;
+        }
+        .instructions li {
+            margin: 8px 0;
+            color: #555;
+        }
+        code {
+            background: #e9ecef;
+            padding: 2px 6px;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+        }
+        .button {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 12px 30px;
+            border-radius: 5px;
+            text-decoration: none;
+            margin: 10px 5px;
+            font-weight: bold;
+            border: none;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        .button:hover {
+            background: #764ba2;
+        }
+        .button.secondary {
+            background: #6c757d;
+        }
+        .button.secondary:hover {
+            background: #5a6268;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="emoji">😈</div>
+        <h1>Bot Samuel de Telegram</h1>
+        
+        {% if token_configured %}
+            <div class="status success">✅ Bot configurado correctamente</div>
+        {% else %}
+            <div class="status warning">⚠️ Token de Telegram no configurado</div>
+        {% endif %}
+
+        <div class="instructions">
+            <h3>🚀 Instrucciones para iniciar el bot:</h3>
+            <ol>
+                <li>Abre una terminal/PowerShell en el directorio del proyecto</li>
+                <li>Activa el entorno virtual: <code>.\venv\Scripts\Activate</code></li>
+                <li>Navega a la carpeta telegram_bot: <code>cd telegram_bot</code></li>
+                <li>Abre Django shell: <code>python manage.py shell</code></li>
+                <li>Ejecuta estos comandos:
+                    <pre><code>from chatbot.telegram_bot import start_bot
+start_bot()</code></pre>
+                </li>
+            </ol>
+        </div>
+
+        <div class="instructions">
+            <h3>📱 Una vez iniciado:</h3>
+            <ul style="text-align: left;">
+                <li>Abre Telegram y busca tu bot: <strong>@ChatSamuDj_bot</strong></li>
+                <li>Escribe <code>/start</code> para iniciar</li>
+                <li>Escribe <code>/help</code> para obtener ayuda</li>
+                <li>Envía cualquier mensaje y el bot responderá</li>
+            </ul>
+        </div>
+
+        <a href="/admin/" class="button">Panel de Administración</a>
+        <a href="https://telegram.me/botfather" class="button secondary" target="_blank">BotFather de Telegram</a>
+    </div>
+</body>
+</html>

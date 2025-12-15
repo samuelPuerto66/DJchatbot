@@ -1,0 +1,5 @@
+# .gitignore
+
+# Archivo de variables de entorno (¡CRUCIAL para secretos!)
+.env 
+# ... (otras cosas como venv/, __pycache__, etc.)
